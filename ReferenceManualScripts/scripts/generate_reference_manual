@@ -14,6 +14,7 @@ fi
 mkdir $DOC
 
 sed -e 's|@CMSSW_IN@|'$SOURCE'|g' -e 's|@CMSSW_OUT@|'$DOC'|g' -e 's|@DOXY_PATH@|'$DATA'|g' $DATA/Doxygen.conf > $DATA/Doxygen.conf.tmp
+sed -i -e 's|^ *ENABLE_PREPROCESSING *=.*|ENABLE_PREPROCESSING = NO|' $DATA/Doxygen.conf.tmp
 
 doxygen $DATA/Doxygen.conf.tmp
 
